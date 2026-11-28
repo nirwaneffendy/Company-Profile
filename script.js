@@ -15,7 +15,7 @@ function updateLog() {
   if (!popup || !span) return;
 
   span.textContent = logs[Math.floor(Math.random() * logs.length)];
-  
+
   popup.style.display = "flex";
   popup.style.opacity = "0";
   popup.style.transform = "translateY(10px)";
@@ -80,7 +80,7 @@ const problemDetails = {
 };
 
 if (problemSelect) {
-  problemSelect.addEventListener('change', function() {
+  problemSelect.addEventListener('change', function () {
     const selected = this.value;
     const detail = problemDetails[selected];
     if (detail) {
@@ -189,53 +189,85 @@ window.addEventListener('load', () => {
   setTimeout(() => clearInterval(brandingInterval), 15000);
 });
 
-// --- 7. CLEAN REAL-TIME GLOBAL VISITOR COUNTER FOR GITHUB PAGES, VERCEL & LOCALHOST ---
+// --- 7. TRUE REAL-TIME LIVE SYNCHRONIZED VISITOR COUNTER ---
 const visitorElement = document.getElementById('visitor-count');
+let hasRegisteredHit = false;
+let isSyncingVisitor = false;
 
-async function syncVisitorCount() {
-  if (!visitorElement) return;
+async function syncVisitorCount(isInitial = false) {
+  if (!visitorElement || isSyncingVisitor) return;
+  isSyncingVisitor = true;
 
-  const BASE_COUNT = 3115;
+  // Abacus value starts at 10; 3122 + 10 = 3132 baseline
+  const BASE_COUNT = 3122;
+  const CACHE_KEY = 'nc_last_global_count';
 
-  // Layer 1: Local PHP environment (XAMPP/Apache)
   try {
-    const res = await fetch(`counter.php?t=${Date.now()}`);
-    if (res.ok) {
-      const text = await res.text();
-      if (text && text.trim().startsWith('{')) {
-        const data = JSON.parse(text);
-        if (data && typeof data.count !== 'undefined') {
-          const phpCount = Math.max(Number(data.count) || 0, BASE_COUNT);
-          visitorElement.innerText = phpCount.toLocaleString('id-ID');
+    // Primary: Centralized Global REST API (shared across Vercel, GitHub Pages, and localhost)
+    try {
+      const action = (isInitial && !hasRegisteredHit) ? 'hit' : 'get';
+      const res = await fetch(`https://abacus.jasoncameron.dev/${action}/nirwancomputer/companyprofile?t=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.value !== 'undefined') {
+          if (action === 'hit') hasRegisteredHit = true;
+          const globalCount = BASE_COUNT + Number(data.value);
+          localStorage.setItem(CACHE_KEY, String(globalCount));
+          visitorElement.innerText = globalCount.toLocaleString('id-ID');
           return;
         }
       }
+    } catch (e) {
+      // Fallback if global API is unreachable
     }
-  } catch (e) {
-    // PHP not available (Vercel / GitHub Pages static host)
-  }
 
-  // Layer 2: Centralized Global REST API (Abacus API with full CORS support)
-  try {
-    const res = await fetch(`https://abacus.jasoncameron.dev/hit/nirwancomputer/companyprofile?t=${Date.now()}`);
-    if (res.ok) {
-      const data = await res.json();
-      if (data && typeof data.value !== 'undefined') {
-        const globalCount = BASE_COUNT + Number(data.value);
-        visitorElement.innerText = globalCount.toLocaleString('id-ID');
-        return;
+    // Secondary: Local PHP fallback only when running on localhost/XAMPP offline
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (isLocalHost) {
+      try {
+        const res = await fetch(`counter.php?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text.trim().startsWith('{')) {
+            const data = JSON.parse(text);
+            if (data && typeof data.count !== 'undefined') {
+              const cached = parseInt(localStorage.getItem(CACHE_KEY) || '0', 10);
+              const phpCount = Math.max(Number(data.count) || 0, cached, BASE_COUNT);
+              visitorElement.innerText = phpCount.toLocaleString('id-ID');
+              return;
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore local PHP errors
       }
     }
-  } catch (e) {
-    // Network fallback
-  }
 
-  // Layer 3: Secondary hit counter fallback
-  try {
-    new Image().src = `https://hits.dwyl.com/nirwaneffendy/Company-Profile.svg?t=${Date.now()}`;
-  } catch (e) {}
+    // Tertiary: Show last known global count if offline/rate-limited
+    const cachedCount = parseInt(localStorage.getItem(CACHE_KEY) || '0', 10);
+    if (cachedCount > 0) {
+      visitorElement.innerText = cachedCount.toLocaleString('id-ID');
+    }
+  } finally {
+    isSyncingVisitor = false;
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  syncVisitorCount();
+  // 1. Register initial hit on load
+  syncVisitorCount(true);
+
+  // 2. Poll every 15 seconds while tab is visible (stays well within API rate limits)
+  setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      syncVisitorCount(!hasRegisteredHit);
+    }
+  }, 15000);
+
+  // 3. Refresh immediately when user returns to this tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      syncVisitorCount(!hasRegisteredHit);
+    }
+  });
 });
