@@ -1,0 +1,7 @@
+# Exclude local-only XAMPP backend files and database dumps from Vercel static hosting
+counter.php
+visitors.txt
+visitor_ips.txt
+*.sql
+*.log
+.vscode/

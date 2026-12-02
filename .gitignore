@@ -7,3 +7,6 @@ Thumbs.db
 
 # Local server logs
 *.log
+
+# Database dumps
+*.sql

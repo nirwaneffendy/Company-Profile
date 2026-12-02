@@ -12,25 +12,52 @@
     content="Nirwan Computer Pangkalpinang - Digital Repair Lab & Service Perangkat Terbaik. Spesialis Service Laptop, Printer, CCTV, Penyelamatan Data Hardisk, dan Pembuatan Website/Aplikasi di Pangkalpinang.">
   <meta name="keywords"
     content="service laptop pangkalpinang, service printer pangkalpinang, cctv pangkalpinang, recovery data pangkalpinang, nirwan computer">
+  <link rel="canonical" href="https://nirwancomputerpgk.vercel.app/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Nirwan Computer Pangkalpinang">
+  <meta property="og:title" content="NIRWAN COMPUTER PANGKALPINANG - Digital Repair Lab & Partner Teknologi">
+  <meta property="og:description"
+    content="Pusat Service Laptop, PC, Printer, CCTV, Penyelamatan Data, dan Pembuatan Website/Aplikasi terpresisi di Pangkalpinang sejak 2016.">
+  <meta property="og:url" content="https://nirwancomputerpgk.vercel.app/">
+  <meta property="og:image" content="https://nirwancomputerpgk.vercel.app/img/Logo.png.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NIRWAN COMPUTER PANGKALPINANG - Digital Repair Lab & Partner Teknologi">
+  <meta name="twitter:description"
+    content="Pusat Service Laptop, PC, Printer, CCTV, Penyelamatan Data, dan Pembuatan Website/Aplikasi terpresisi di Pangkalpinang.">
+  <meta name="twitter:image" content="https://nirwancomputerpgk.vercel.app/img/Logo.png.png">
 
   <!-- Fonts & Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5.01">
 
-  <script>
-    window.addEventListener('error', function (event) {
-      if (event.filename && event.filename.includes('webpage_content_reporter.js')) {
-        event.stopImmediatePropagation();
-      }
-    }, true);
-
-    const originalConsoleError = console.error;
-    console.error = function () {
-      if (arguments[0] && typeof arguments[0] === 'string' && arguments[0].includes('webpage_content_reporter.js')) {
-        return;
-      }
-      originalConsoleError.apply(console, arguments);
-    };
+  <!-- Structured Data (LocalBusiness SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Nirwan Computer Pangkalpinang",
+      "description": "Digital Repair Lab & Partner Teknologi di Pangkalpinang. Spesialis Service Laptop, PC, Printer, CCTV, Data Recovery, dan Web & App Development.",
+      "url": "https://nirwancomputerpgk.vercel.app/",
+      "image": "https://nirwancomputerpgk.vercel.app/img/Logo.png.png",
+      "telephone": "+62-878-4696-4636",
+      "email": "nirwancomputer06@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pangkalpinang",
+        "addressRegion": "Kepulauan Bangka Belitung",
+        "addressCountry": "ID"
+      },
+      "openingHours": "Mo-Sa 08:00-18:00",
+      "sameAs": [
+        "https://www.facebook.com/nirwanComputer/",
+        "https://www.instagram.com/nirwan_computer/"
+      ]
+    }
   </script>
 </head>
 
@@ -146,12 +173,12 @@
             </div>
 
             <div id="problem-result" class="problem-result">
-              <span id="res-status"><strong>💡 Estimasi Solusi:</strong> Diagnosa komponen presisi di Lab kami.</span>
-              <span id="res-time"><i class="far fa-clock"></i> Estimasi Waktu: Bisa Ditunggu/ 1-2 Hari Kerja.</span>
+              <span id="res-status"><strong>💡 Estimasi Solusi: Pengecekan komponen & motherboard presisi di Lab.</strong></span>
+              <span id="res-time"><i class="far fa-clock"></i> ⏱️ Estimasi Waktu: Bisa Ditunggu / 1-2 Hari Kerja.</span>
             </div>
 
             <a id="interactive-wa-link"
-              href="https://wa.me/6287846964636?text=Halo%20Nirwan%20Computer,%20saya%20mengalami%20masalah%20Laptop%20/ PC%20Mati%20Total."
+              href="https://wa.me/6287846964636?text=Halo%20Nirwan%20Computer%2C%20saya%20mengalami%20masalah%20Laptop%20%2F%20PC%20Mati%20Total%2C%20Lemot%2C%20atau%20Layar%20Blank."
               target="_blank" class="btn-primary" style="width:100%; margin-top:1.2rem; font-size:0.9rem;">
               <i class="fab fa-whatsapp"></i> Konsultasikan Masalah Ini
             </a>
@@ -348,23 +375,24 @@
 
   <!-- REVIEWS SECTION -->
   <section id="reviews" class="section reviews-section">
-    <div class="section-header">
-      <span class="section-badge"><i class="fab fa-google"></i> Ulasan Asli Google Maps</span>
-      <h2>Ulasan Real Pelanggan Kami</h2>
-      <p>Ulasan jujur dan asli yang diberikan oleh pelanggan Nirwan Computer Pangkalpinang secara langsung di Google
-        Maps.</p>
-    </div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fab fa-google"></i> Ulasan Asli Google Maps</span>
+        <h2>Ulasan Real Pelanggan Kami</h2>
+        <p>Ulasan jujur dan asli yang diberikan oleh pelanggan Nirwan Computer Pangkalpinang secara langsung di Google
+          Maps.</p>
+      </div>
 
-    <!-- Real-Time Google Reviews Widget Integration -->
-    <script src="https://elfsightcdn.com/platform.js" async></script>
-    <div class="elfsight-app-0fa0a1a7-6dec-4fd1-ab01-ae73ed20a0ea" data-elfsight-app-lazy></div>
+      <!-- Real-Time Google Reviews Widget Integration -->
+      <script src="https://elfsightcdn.com/platform.js" async></script>
+      <div class="elfsight-app-0fa0a1a7-6dec-4fd1-ab01-ae73ed20a0ea" data-elfsight-app-lazy></div>
 
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href="https://www.google.com/maps/place/Nirwan+Computer+Pangkalpinang" target="_blank" class="btn-secondary"
-        style="border-color: var(--accent); color: var(--text-primary);">
-        <i class="fab fa-google" style="color:#4285F4;"></i> Lihat Semua Ulasan Asli & Tulis Ulasan di Google Maps
-      </a>
-    </div>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="https://www.google.com/maps/place/Nirwan+Computer+Pangkalpinang" target="_blank" class="btn-secondary"
+          style="border-color: var(--accent); color: var(--text-primary);">
+          <i class="fab fa-google" style="color:#4285F4;"></i> Lihat Semua Ulasan Asli & Tulis Ulasan di Google Maps
+        </a>
+      </div>
     </div>
   </section>
 
@@ -485,6 +513,7 @@
 
         <div class="map-wrapper">
           <iframe
+            title="Lokasi Nirwan Computer Pangkalpinang di Google Maps"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d602.4535403723654!2d106.11764960660325!3d-2.093347312661642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e22c11ff1449da7%3A0xe48f7a25724265dd!2sNirwan%20Computer%20Pangkalpinang!5e1!3m2!1sid!2sid!4v1773768636110!5m2!1sid!2sid"
             loading="lazy" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
