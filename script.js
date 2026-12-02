@@ -124,7 +124,7 @@ if (mobileToggle && navMenu) {
     }
   });
 
-  document.querySelectorAll('.nav-link-item, .mobile-cta').forEach(link => {
+  document.querySelectorAll('.nav-link-item').forEach(link => {
     link.addEventListener('click', () => {
       navMenu.classList.remove('active');
       if (toggleIcon) toggleIcon.className = 'fas fa-bars';
